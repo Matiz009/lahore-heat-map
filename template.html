@@ -25,8 +25,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 header{position:sticky;top:0;z-index:1200;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;height:60px;padding:0 28px;transition:background-color .45s}
-.brand{font-weight:680;letter-spacing:-.015em;font-size:18px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center;margin-right:auto;white-space:nowrap}
-.brand svg{width:24px;height:24px;flex:none}
+header nav{flex:1}header nav .code{margin-left:auto}
 nav{display:flex;gap:24px}
 nav a{color:var(--soft);text-decoration:none;font-size:15.5px}nav a:hover{color:var(--ink);text-decoration:underline}
 nav a.code{color:var(--act);font-weight:600}
@@ -104,7 +103,7 @@ tbody tr:has(button):hover td{background:color-mix(in srgb,var(--act) 7%,transpa
 footer{border-top:1px solid var(--line)}
 footer div{max-width:1160px;margin:0 auto;padding:30px 28px 44px;color:var(--soft);display:grid;gap:4px;font-size:15.5px}
 @media(max-width:940px){
- header{padding:0 18px}nav a:not(.code){display:none}
+ header{padding:0 18px}header nav{gap:13px}header nav a{font-size:13.5px;white-space:nowrap}
  .app{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}
  .side{display:contents}.side>*{margin-inline:18px}
  .side h1{order:1;margin-top:24px}.switch{order:2;margin-top:18px}.say{order:3;margin-block:14px 18px}
@@ -116,11 +115,11 @@ footer div{max-width:1160px;margin:0 auto;padding:30px 28px 44px;color:var(--sof
  footer div{padding-inline:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:385px){header nav{gap:9px}header nav a{font-size:12.5px}}
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#top"><svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><rect width='24' height='24' rx='5' fill='#17213a'/><g><rect x='4' y='4' width='5' height='5' rx='1' fill='#4f86c6'/><rect x='9.5' y='4' width='5' height='5' rx='1' fill='#fbe9a6'/><rect x='15' y='4' width='5' height='5' rx='1' fill='#f2804a'/><rect x='4' y='9.5' width='5' height='5' rx='1' fill='#fbe9a6'/><rect x='9.5' y='9.5' width='5' height='5' rx='1' fill='#c4362c'/><rect x='15' y='9.5' width='5' height='5' rx='1' fill='#fdc27a'/><rect x='4' y='15' width='5' height='5' rx='1' fill='#8fbbe0'/><rect x='9.5' y='15' width='5' height='5' rx='1' fill='#fdc27a'/><rect x='15' y='15' width='5' height='5' rx='1' fill='#4f86c6'/></g></svg>Lahore Heat Map</a>
   <nav aria-label="Page"><a href="#checks">Checks</a><a href="#findings">Findings</a><a href="#priority">Priority squares</a><a href="#method">Method</a><a class="code" href="https://github.com/Matiz009/lahore-heat-map">GitHub</a></nav>
 </header>
 
