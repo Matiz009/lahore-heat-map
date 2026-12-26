@@ -1,0 +1,7 @@
+node_modules/
+old/
+__pycache__/
+.vercel
+# These maps hold a Google Cloud project ID or temporary links
+lahore_heat.html
+lahore_check.html

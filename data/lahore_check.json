@@ -1,0 +1,145 @@
+{
+  "rules": {
+    "hot": "hottest quarter of city squares",
+    "steady": "hot in 4 or more of 5 summers"
+  },
+  "city_squares": 466,
+  "clear_images": {
+    "2022": 7,
+    "2023": 4,
+    "2024": 7,
+    "2025": 5,
+    "2026": 6
+  },
+  "check1_summers_compared": [
+    {
+      "years": "2022 and 2023",
+      "squares": 466,
+      "correlation": 0.591,
+      "rank_correlation": 0.58
+    },
+    {
+      "years": "2022 and 2024",
+      "squares": 466,
+      "correlation": 0.778,
+      "rank_correlation": 0.717
+    },
+    {
+      "years": "2022 and 2025",
+      "squares": 466,
+      "correlation": 0.53,
+      "rank_correlation": 0.415
+    },
+    {
+      "years": "2022 and 2026",
+      "squares": 466,
+      "correlation": 0.534,
+      "rank_correlation": 0.456
+    },
+    {
+      "years": "2023 and 2024",
+      "squares": 466,
+      "correlation": 0.768,
+      "rank_correlation": 0.737
+    },
+    {
+      "years": "2023 and 2025",
+      "squares": 466,
+      "correlation": 0.57,
+      "rank_correlation": 0.484
+    },
+    {
+      "years": "2023 and 2026",
+      "squares": 466,
+      "correlation": 0.488,
+      "rank_correlation": 0.457
+    },
+    {
+      "years": "2024 and 2025",
+      "squares": 466,
+      "correlation": 0.698,
+      "rank_correlation": 0.636
+    },
+    {
+      "years": "2024 and 2026",
+      "squares": 466,
+      "correlation": 0.667,
+      "rank_correlation": 0.646
+    },
+    {
+      "years": "2025 and 2026",
+      "squares": 466,
+      "correlation": 0.684,
+      "rank_correlation": 0.622
+    }
+  ],
+  "check1_lowest_rank_correlation": 0.415,
+  "check2_modis_day_and_landsat": {
+    "squares": 466,
+    "correlation": 0.672,
+    "rank_correlation": 0.629
+  },
+  "check2_local_hour": 10.2,
+  "check2_images_per_square": 106,
+  "check3_night_and_landsat_day": {
+    "squares": 466,
+    "correlation": 0.158,
+    "rank_correlation": 0.208
+  },
+  "check3_local_hour": 2.6,
+  "check3_images_per_square": 106,
+  "check3_night_city_mean_c": 27.28,
+  "check3_night_coolest_c": 24.41,
+  "check3_night_hottest_c": 29,
+  "check3_night_and_trees": {
+    "squares": 466,
+    "correlation": -0.107,
+    "rank_correlation": -0.254
+  },
+  "check3_night_and_buildings": {
+    "squares": 466,
+    "correlation": 0.707,
+    "rank_correlation": 0.728
+  },
+  "check3_night_and_people": {
+    "squares": 466,
+    "correlation": 0.721,
+    "rank_correlation": 0.737
+  },
+  "look_first_all": {
+    "squares": 87,
+    "people": 2501303
+  },
+  "look_first_hot_in_n_summers": {
+    "0": 2,
+    "1": 8,
+    "2": 15,
+    "3": 33,
+    "4": 21,
+    "5": 8
+  },
+  "look_first_also_hot_in_modis_day": {
+    "squares": 46,
+    "people": 1479980
+  },
+  "look_first_also_hot_at_night": {
+    "squares": 42,
+    "people": 1508226
+  },
+  "result_steady_day_and_hot_night": {
+    "squares": 16,
+    "people": 571989
+  },
+  "result_steady_day_only": {
+    "squares": 13,
+    "people": 288126
+  },
+  "result_not_steady": {
+    "squares": 58,
+    "people": 1641187
+  },
+  "hot_night_but_not_look_first": {
+    "squares": 75,
+    "people": 2326168
+  }
+}

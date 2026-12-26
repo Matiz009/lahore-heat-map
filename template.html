@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-time="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahore Heat Map: day and night ground temperature</title>
+<meta name="description" content="Which parts of Lahore have the hottest ground by day and by night, who lives there, and what trees change. An interactive satellite map.">
+<meta property="og:title" content="Lahore Heat Map"><meta property="og:description" content="Which parts of Lahore have the hottest ground by day and by night, who lives there, and what trees change. An interactive satellite map."><meta property="og:type" content="website">
+<meta property="og:url" content="@@SITE@@/"><meta property="og:image" content="@@SITE@@/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%270%200%2024%2024%27%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%275%27%20fill%3D%27%2317213a%27/%3E%3Cg%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%234f86c6%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23fbe9a6%27/%3E%3Crect%20x%3D%2715%27%20y%3D%274%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23f2804a%27/%3E%3Crect%20x%3D%274%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23fbe9a6%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23c4362c%27/%3E%3Crect%20x%3D%2715%27%20y%3D%279.5%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23fdc27a%27/%3E%3Crect%20x%3D%274%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%238fbbe0%27/%3E%3Crect%20x%3D%279.5%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%23fdc27a%27/%3E%3Crect%20x%3D%2715%27%20y%3D%2715%27%20width%3D%275%27%20height%3D%275%27%20rx%3D%271%27%20fill%3D%27%234f86c6%27/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@@LEAFLET_CSS@@
+@font-face{font-family:Schibsted;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:400 900;font-display:swap}
+:root{--bg:#fff;--band:#f3f6f8;--ink:#17212c;--soft:#566473;--line:#dce3e9;--act:#1b4f8a;--act-ink:#fff;--mark:#17212c;--hot:#c4362c;--float:rgba(255,255,255,.96);--shade:0 1px 2px rgba(23,33,44,.1),0 6px 20px rgba(23,33,44,.1)}
+:root[data-time=night]{--bg:#111729;--band:#171f35;--ink:#edf1f9;--soft:#a5b0c9;--line:#2b3654;--act:#ffb866;--act-ink:#1a1a2c;--mark:#fff;--hot:#ff8a5e;--float:rgba(20,27,47,.96);--shade:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Schibsted,system-ui,sans-serif;transition:background-color .45s,color .45s}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,2.35vw,33px);line-height:1.16;font-weight:650;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(25px,2.5vw,33px);line-height:1.18;font-weight:640;letter-spacing:-.022em;text-wrap:balance}
+h3{font-size:18px;line-height:1.35;font-weight:640;letter-spacing:-.008em}
+a{color:var(--act);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+header{position:sticky;top:0;z-index:1200;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;height:60px;padding:0 28px;transition:background-color .45s}
+.brand{font-weight:680;letter-spacing:-.015em;font-size:18px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center;margin-right:auto;white-space:nowrap}
+.brand svg{width:24px;height:24px;flex:none}
+nav{display:flex;gap:24px}
+nav a{color:var(--soft);text-decoration:none;font-size:15.5px}nav a:hover{color:var(--ink);text-decoration:underline}
+nav a.code{color:var(--act);font-weight:600}
+.app{display:grid;grid-template-columns:398px 1fr;height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:620px;max-height:1000px}
+.side{padding:30px 28px 24px;overflow:auto;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--band);border:1px solid var(--line);border-radius:10px;padding:4px;margin:0;min-width:0;flex:none}
+.switch label{position:relative;padding:8px 13px 9px;border-radius:7px;line-height:1.3;cursor:pointer}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch b{display:block;font-weight:640;font-size:16.5px}.switch span{font-size:14px;color:var(--soft)}
+.switch label:has(:checked){background:var(--act);color:var(--act-ink)}.switch label:has(:checked) span{color:inherit;opacity:.88}
+.switch label:has(:focus-visible){outline:3px solid var(--act);outline-offset:3px}
+.say{color:var(--soft)}
+.card{border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
+.head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.head button{background:none;border:0;color:var(--act);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:15px;white-space:nowrap}
+.head small{display:block;color:var(--soft);font-size:14.5px;font-weight:400;letter-spacing:0}
+.temps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 12px}
+.temps b{display:block;font-size:29px;line-height:1.15;font-weight:640;letter-spacing:-.025em}
+.temps small{font-size:14px;line-height:1.4;color:var(--soft);display:block}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-top:1px solid var(--line)}
+dl div:first-child{border-top:0}
+dt{color:var(--soft)}dd{margin:0;font-weight:560;text-align:right}
+.years{display:flex;gap:4px}
+.years i{font-style:normal;font-size:13px;font-weight:500;line-height:1;padding:5px;border-radius:4px;background:var(--band);color:var(--soft)}
+.years i.hot{background:var(--hot);color:#fff;font-weight:640}[data-time=night] .years i.hot{color:#2a1008}
+.verdict{margin-top:10px;font-weight:600}
+.mapbox{position:relative;min-width:0;background:var(--band)}
+#map{position:absolute;inset:0;background:var(--band)}
+.leaflet-container{font:inherit}
+.leaflet-bar{border:0!important;box-shadow:var(--shade)!important;border-radius:8px!important;overflow:hidden}
+.leaflet-bar a{background:var(--float)!important;color:var(--ink)!important;border-color:var(--line)!important;width:34px!important;height:34px!important;line-height:34px!important}
+.leaflet-control-attribution{background:var(--float)!important;color:var(--soft)!important;font-size:12px;padding:1px 7px!important}.leaflet-control-attribution a{color:var(--act)}
+.float{position:absolute;z-index:800;background:var(--float);border-radius:10px;box-shadow:var(--shade);font-size:14.5px;line-height:1.4;transition:background-color .45s}
+.layers{left:16px;top:16px;padding:12px 15px;display:grid;gap:7px;margin:0;border:0}
+.layers label{display:flex;gap:9px;align-items:center;cursor:pointer}
+.layers input{width:17px;height:17px;accent-color:var(--act);margin:0;flex:none}
+.key{left:16px;bottom:16px;width:330px;padding:13px 16px 10px}
+.key b{font-weight:640}
+.key .bar{display:grid;grid-template-columns:repeat(7,1fr);height:12px;margin:9px 0 3px;border-radius:3px;overflow:hidden}
+.key .nums{display:grid;grid-template-columns:repeat(7,1fr);color:var(--soft);font-size:13px}
+.key .nums span{text-align:center;transform:translateX(50%)}
+.band{background:var(--band);transition:background-color .45s}
+.wrap{max-width:1160px;margin:0 auto;padding:84px 28px}
+.wrap>*{min-width:0}
+.lead{max-width:64ch;margin-top:12px;color:var(--soft)}
+.checks{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 72px;align-items:center}
+.cells{display:grid;grid-template-columns:repeat(15,1fr);gap:5px}
+.cells i{aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--soft) 24%,transparent)}
+.cells i.s1{background:color-mix(in srgb,var(--hot) 48%,transparent)}.cells i.s2{background:var(--hot)}
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:18px 48px 1fr;gap:0 12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line)}
+.steps i{width:14px;height:14px;border-radius:2px;background:color-mix(in srgb,var(--soft) 24%,transparent);position:relative;top:1px}
+.steps li:nth-child(2) i{background:color-mix(in srgb,var(--hot) 48%,transparent)}.steps li:nth-child(3) i{background:var(--hot)}
+.steps b{font-size:27px;line-height:1.1;font-weight:660;letter-spacing:-.02em}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;margin-top:36px}
+figure{margin:0;min-width:0}figure h3{margin-bottom:12px}
+figure svg{display:block;width:100%;height:auto;overflow:visible;font:14px Schibsted,sans-serif}
+figure svg .grid{stroke:var(--line);stroke-width:1}
+figure svg text{fill:var(--soft)}
+figure svg .pt{fill:var(--act);opacity:.38}
+figure svg .fit{stroke:var(--hot);stroke-width:3;stroke-linecap:round}
+.btn{margin-top:28px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 17px;cursor:pointer;font-weight:600;color:var(--act)}
+.btn:hover{border-color:var(--act)}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 18px 10px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:560;color:var(--soft);font-size:15px}
+th:first-child,td:first-child{text-align:left}th:last-child,td:last-child{padding-right:0}
+tbody th{color:var(--ink);font-weight:650;font-size:17px;padding-top:26px}
+td button{background:none;border:0;padding:0;color:var(--act);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+tbody tr:has(button):hover td{background:color-mix(in srgb,var(--act) 7%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 72px;margin-top:30px}
+.two h3{margin-bottom:8px}.two p+p{margin-top:11px}
+.two ul{margin:0;padding-left:19px}.two li+li{margin-top:9px}
+footer{border-top:1px solid var(--line)}
+footer div{max-width:1160px;margin:0 auto;padding:30px 28px 44px;color:var(--soft);display:grid;gap:4px;font-size:15.5px}
+@media(max-width:940px){
+ header{padding:0 18px}nav a:not(.code){display:none}
+ .app{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0}
+ .side{display:contents}.side>*{margin-inline:18px}
+ .side h1{order:1;margin-top:24px}.switch{order:2;margin-top:18px}.say{order:3;margin-block:14px 18px}
+ .mapbox{order:4;height:74vh;height:74svh;min-height:470px}
+ .card{order:5;border-top:0;padding:20px 0 34px;margin-top:0}
+ .layers{left:10px;top:10px;padding:9px 12px;font-size:14px;gap:5px}
+ .key{left:10px;bottom:26px;width:min(292px,calc(100% - 68px));padding:9px 12px 7px;font-size:13.5px}
+ .wrap{padding:58px 18px}.checks,.plots,.two{grid-template-columns:minmax(0,1fr)}
+ footer div{padding-inline:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'><rect width='24' height='24' rx='5' fill='#17213a'/><g><rect x='4' y='4' width='5' height='5' rx='1' fill='#4f86c6'/><rect x='9.5' y='4' width='5' height='5' rx='1' fill='#fbe9a6'/><rect x='15' y='4' width='5' height='5' rx='1' fill='#f2804a'/><rect x='4' y='9.5' width='5' height='5' rx='1' fill='#fbe9a6'/><rect x='9.5' y='9.5' width='5' height='5' rx='1' fill='#c4362c'/><rect x='15' y='9.5' width='5' height='5' rx='1' fill='#fdc27a'/><rect x='4' y='15' width='5' height='5' rx='1' fill='#8fbbe0'/><rect x='9.5' y='15' width='5' height='5' rx='1' fill='#fdc27a'/><rect x='15' y='15' width='5' height='5' rx='1' fill='#4f86c6'/></g></svg>Lahore Heat Map</a>
+  <nav aria-label="Page"><a href="#checks">Checks</a><a href="#findings">Findings</a><a href="#priority">Priority squares</a><a href="#method">Method</a><a class="code" href="https://github.com/Matiz009/lahore-heat-map">GitHub</a></nav>
+</header>
+
+<div class="app" id="top">
+  <div class="side">
+    <h1>Lahore’s heat moves between day and night</h1>
+    <fieldset class="switch"><legend class="vh">Time of day</legend>
+      <label><input type="radio" name="time" value="day" checked><b>Day</b><span>about 10:36 am</span></label>
+      <label><input type="radio" name="time" value="night"><b>Night</b><span>about 2:30 am</span></label>
+    </fieldset>
+    <p class="say" id="say" aria-live="polite"></p>
+    <section class="card" id="card" aria-live="polite" aria-label="Details"></section>
+  </div>
+  <div class="mapbox">
+    <div id="map" role="application" aria-label="Map of ground temperature in Lahore. The table further down lists the priority squares."></div>
+    <fieldset class="float layers"><legend class="vh">Map layers</legend>
+      <label><input type="checkbox" id="showTop" checked>16 priority squares</label>
+      <label><input type="checkbox" id="showLand">Land outside the city</label>
+      <label><input type="checkbox" id="showSat">Satellite photo</label>
+    </fieldset>
+    <div class="float key"><b id="keyTitle"></b><div class="bar" id="bar"></div><div class="nums" id="nums"></div></div>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="checks"><div class="wrap checks">
+    <div class="cells" id="cells" role="img" aria-label="87 squares: 58 failed the summer check, 13 passed it but were not hot at night, 16 passed everything"></div>
+    <div><h2>Most of the hot squares failed the checks</h2>
+      <p class="lead">At first, 87 built-up squares looked very hot by day and had few trees. They were then tested with rules that were fixed before the answer was known.</p>
+      <ol class="steps">
+        <li><i></i><b>87</b><span>looked hot by day, with few trees</span></li>
+        <li><i></i><b>29</b><span>were in the city’s hottest quarter in at least 4 of 5 summers</span></li>
+        <li><i></i><b>16</b><span>were also in the hottest quarter at night. About @@TOP_PEOPLE@@ people live in them</span></li>
+      </ol></div>
+  </div></section>
+
+  <section id="findings"><div class="wrap">
+    <h2 id="plotTitle"></h2>
+    <p class="lead" id="plotLead"></p>
+    <div class="plots">
+      <figure><h3 id="cTrees"></h3><svg id="pTrees" role="img"></svg></figure>
+      <figure><h3 id="cPeople"></h3><svg id="pPeople" role="img"></svg></figure>
+    </div>
+    <button class="btn" id="flip" type="button"></button>
+  </div></section>
+
+  <section class="band" id="priority"><div class="wrap">
+    <h2>The 16 priority squares</h2>
+    <p class="lead">Hot by day in at least 4 of 5 summers, hot at night, and with few trees. Choose a square to see it on the map.</p>
+    <div class="scroll"><table><thead><tr><th>Square</th><th>Day</th><th>Night</th><th>Trees</th><th>People</th><th>Hot summers</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button class="btn" id="csv" type="button">Download all 1,221 squares (CSV)</button>
+  </div></section>
+
+  <section id="method"><div class="wrap">
+    <h2>Method and limits</h2>
+    <div class="two">
+      <div><h3>How it was made</h3>
+        <p>Day temperature is the middle value of 29 clear Landsat 8 and 9 images from May and June, 2022 to 2026. Night temperature comes from MODIS on the Aqua satellite, about @@NIGHTS@@ clear nights for each square.</p>
+        <p>Trees and buildings come from ESA WorldCover 2021, and people from the GHSL 2020 estimate. Each square is about 1 km wide. A city square is at least half buildings, and there are 466 of them.</p>
+        <p>As a check, a second satellite sensor (MODIS on Terra) agreed fairly well with the day map (correlation @@MODIS@@).</p></div>
+      <div><h3>What it cannot tell you</h3><ul>
+        <li>This is the temperature of the ground and roofs, not the air that people feel. It has not been compared with weather stations.</li>
+        <li>Greener squares are cooler by day, but that does not prove that planting trees would cool a square by the same amount.</li>
+        <li>The night map is blurry. It cannot show a small park or a single street.</li>
+        <li>The population numbers are estimates.</li></ul></div>
+    </div>
+  </div></section>
+</main>
+<footer><div><span>Made by <a href="https://portfoliomatirehman.vercel.app">Mati ul Rehman</a>, Lahore.</span>
+<span>Data: Landsat 8 and 9 (USGS), MODIS (NASA), ESA WorldCover, GHSL (European Commission), processed in Google Earth Engine.</span></div></footer>
+
+<script>@@LEAFLET_JS@@</script>
+<script>
+// Each row: id, west, south, east, north, day, night, trees %, buildings %, people, city, hot summers (text like "10110"), result
+const DATA = @@DATA@@;
+const FACTS = @@FACTS@@;
+const YEARS = [2022, 2023, 2024, 2025, 2026];
+// Add neighbourhood names here, by square number. Example: 883: 'Name'
+const NAMES = @@NAMES@@;
+const S = DATA.map(([id, w, s, e, n, day, night, trees, built, people, city, hot, res]) =>
+  ({id, w, s, e, n, day, night, trees, built, people, city, hot, res, lat: (s + n) / 2, lon: (w + e) / 2}));
+const byId = new Map(S.map(q => [q.id, q]));
+const CITY = S.filter(q => q.city);
+const TOP = S.filter(q => q.res === 2).sort((a, b) => b.people - a.people);
+const $ = id => document.getElementById(id);
+const people = v => v < 1000 ? 'fewer than 1,000' : (Math.round(v / 1000) * 1000).toLocaleString('en');
+const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const spot = q => q.lat.toFixed(3) + '° N, ' + q.lon.toFixed(3) + '° E';
+const place = q => NAMES[q.id] || spot(q);
+// Parts of the city, by position on the map
+const AREAS = [['Northeast', q => q.lat > 31.55 && q.lon > 74.36], ['North centre', q => q.lat > 31.57 && q.lon > 74.31], ['Southwest and south', () => true]];
+const area = q => AREAS.find(a => a[1](q))[0];
+
+const MODES = {
+  day: {limits: [-4, -2, -1, 1, 2, 4], mean: FACTS.cityDay, word: 'Day',
+    colours: ['#3a6fb0', '#79aad6', '#bcd9ec', '#fbefc0', '#fdc27a', '#f07f47', '#c02f2a'],
+    say: `By day, built-up Lahore is ${FACTS.gapDay} °C hotter than the open land around it. Most of the hottest squares have few trees, and many are in the northeast.`,
+    gap: FACTS.gapDay, title: 'By day, greener squares are cooler',
+    lead: `Each dot is one of 466 city squares. In every one of the five summers, squares with 10 percentage points more trees were ${FACTS.treeLow} to ${FACTS.treeHigh} °C cooler.`,
+    trees: 'More trees, cooler ground', people: 'More people, little change', flip: 'See the same squares at night'},
+  night: {limits: [-2, -1, -0.5, 0.5, 1, 2], mean: FACTS.cityNight, word: 'Night',
+    colours: ['#2c5aa0', '#3a6db5', '#4d6fae', '#6d5c94', '#a7527f', '#e0655b', '#ffb25e'],
+    say: `At night the gap grows: the city stays ${FACTS.gapNight} °C warmer than the open land. The heat moves to the most crowded parts, where dense buildings tend to hold the day's warmth.`,
+    gap: FACTS.gapNight, title: 'At night, crowded squares are warmer',
+    lead: `The same 466 squares, after midnight. The most crowded quarter of squares is ${FACTS.crowdNight} °C warmer than the least crowded quarter.`,
+    trees: 'More trees, no clear cooling', people: 'More people, warmer ground', flip: 'See the same squares by day'},
+};
+let mode = 'day', chosen = null;
+
+// ---------- map ----------
+const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const layer = (name, opt) => L.tileLayer(esri + name + '/MapServer/tile/{z}/{y}/{x}', {maxZoom: 17, maxNativeZoom: 16, ...opt});
+const map = L.map('map', {zoomControl: false, minZoom: 9, maxZoom: 17, zoomSnap: .25});
+L.control.zoom({position: 'bottomright'}).addTo(map);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Background: Esri');
+map.createPane('marks').style.zIndex = 460; map.getPane('marks').style.pointerEvents = 'none';
+map.createPane('names').style.zIndex = 450; map.getPane('names').style.pointerEvents = 'none';
+const base = {day: layer('Canvas/World_Light_Gray_Base'), night: layer('Canvas/World_Dark_Gray_Base')};
+const names = {day: layer('Canvas/World_Light_Gray_Reference', {pane: 'names'}), night: layer('Canvas/World_Dark_Gray_Reference', {pane: 'names'}),
+  photo: layer('Reference/World_Boundaries_and_Places', {pane: 'names'})};
+const photo = layer('World_Imagery');
+const box = q => [[q.s, q.w], [q.n, q.e]];
+const wide = matchMedia('(min-width:901px)').matches;
+const home = L.latLngBounds(CITY.map(q => [q.s, q.w]).concat(CITY.map(q => [q.n, q.e])));
+map.fitBounds(home, wide ? {paddingTopLeft: [60, 10], paddingBottomRight: [10, 10]} : {paddingTopLeft: [0, 60], paddingBottomRight: [0, 70]});
+const canvas = L.canvas({padding: .3});
+S.forEach(q => { q.shape = L.rectangle(box(q), {renderer: canvas, stroke: false}).addTo(map).on('click', () => { if (q.city || $('showLand').checked) choose(q); }); });
+const outlines = L.layerGroup(TOP.map(q => L.rectangle(box(q), {fill: false, weight: 2.5, interactive: false, pane: 'marks'}))).addTo(map);
+const ring = L.rectangle(box(S[0]), {fill: false, weight: 4.5, interactive: false, pane: 'marks'});
+
+const step = (v, m) => m.limits.filter(x => v >= x).length;
+function paint() {
+  const m = MODES[mode], sat = $('showSat').checked, land = $('showLand').checked;
+  S.forEach(q => q.shape.setStyle({fillColor: m.colours[step(q[mode] - m.mean, m)], fillOpacity: (q.city ? .8 : land ? .34 : 0) * (sat ? .68 : 1)}));
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--mark').trim();
+  outlines.eachLayer(o => o.setStyle({color: sat ? '#fff' : ink}));
+  ring.setStyle({color: mode === 'day' && !sat ? '#0b63ce' : '#ffe14d'});
+  [base.day, base.night, photo, ...Object.values(names)].forEach(l => map.removeLayer(l));
+  (sat ? photo : base[mode]).addTo(map); (sat ? names.photo : names[mode]).addTo(map);
+  $('bar').innerHTML = m.colours.map(c => `<i style="background:${c}"></i>`).join('');
+  $('nums').innerHTML = m.limits.map(v => `<span>${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</span>`).join('') + '<span></span>';
+  $('keyTitle').textContent = `Difference from city average (${m.mean.toFixed(1)} °C)`;
+}
+
+function choose(q, move) {
+  chosen = q;
+  ring.setBounds(box(q)).addTo(map);
+  if (move) { map.setView([q.lat, q.lon], 12); $('map').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'}); }
+  const verdict = !q.city ? 'Not a city square, so it was not ranked.' : q.res === 2 ? 'Passed every check: a priority square.'
+    : q.res === 1 ? 'Hot by day in most summers, but not among the hottest at night.'
+    : q.res === 0 ? 'Looked hot at first, but not in enough summers.' : 'Not one of the 87 squares first marked as hot with few trees.';
+  const row = (k, x) => `<div><dt>${k}</dt><dd>${x}</dd></div>`;
+  $('card').innerHTML = `<div class="head"><h3>${NAMES[q.id] || 'Selected square'}<small>${spot(q)}</small></h3><button type="button" id="close">Clear</button></div>
+    <div class="temps"><div><b>${q.day.toFixed(1)} °C</b><small>by day<br>${signed(q.day - FACTS.cityDay)} from city average</small></div>
+    <div><b>${q.night.toFixed(1)} °C</b><small>at night<br>${signed(q.night - FACTS.cityNight)} from city average</small></div></div>
+    <dl>${row('Trees', q.trees < 1 ? 'under 1%' : Math.round(q.trees) + '%')}${row('Buildings', Math.round(q.built) + '%')}${row('People', q.people < 1000 ? people(q.people) : 'about ' + people(q.people))}
+    ${q.city ? row('Hot summers', `<span class="years">${YEARS.map((y, i) => `<i class="${q.hot[i] === '1' ? 'hot' : ''}">${y}<span class="vh">${q.hot[i] === '1' ? ' hot' : ' not hot'}</span></i>`).join('')}</span>`) : ''}</dl>
+    <p class="verdict">${verdict}</p>`;
+  $('close').addEventListener('click', () => { chosen = null; map.removeLayer(ring); summary(); });
+}
+// What the side panel shows before a square is chosen
+function summary() {
+  const t = CITY.map(q => q[mode]), m = MODES[mode], row = (k, x) => `<div><dt>${k}</dt><dd>${x}</dd></div>`;
+  $('card').innerHTML = `<h3>City squares ${mode === 'day' ? 'by day' : 'at night'}</h3><dl style="margin-top:8px">${row('Average', m.mean.toFixed(1) + ' °C')}${row('Hottest', Math.max(...t).toFixed(1) + ' °C')}${row('Coolest', Math.min(...t).toFixed(1) + ' °C')}${row('Warmer than open land by', m.gap + ' °C')}</dl>
+    <p class="say" style="margin-top:12px">Choose a square on the map to see its heat, trees and people.</p>`;
+}
+
+// ---------- charts ----------
+function scatter(id, key, unit, max, ticks, show) {
+  const W = Math.max(280, Math.round($(id).parentNode.clientWidth)), H = 320, l = 34, r = 22, t = 26, b = 48, day = mode === 'day';
+  $(id).setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (W < 420) ticks = ticks.filter((_, i) => i % 2 === 0);
+  const [lo, hi, dy] = day ? [42, 50, 2] : [24, 30, 2];
+  const x = u => l + u / max * (W - l - r), y = u => H - b - (u - lo) / (hi - lo) * (H - t - b);
+  const n = CITY.length, mx = CITY.reduce((a, q) => a + q[key], 0) / n, my = CITY.reduce((a, q) => a + q[mode], 0) / n;
+  const k = CITY.reduce((a, q) => a + (q[key] - mx) * (q[mode] - my), 0) / CITY.reduce((a, q) => a + (q[key] - mx) ** 2, 0);
+  let o = `<text x="0" y="11">${day ? 'Day' : 'Night'} ground temperature, °C</text>`;
+  for (let u = lo; u <= hi; u += dy) o += `<line class="grid" x1="${l}" x2="${W - r}" y1="${y(u)}" y2="${y(u)}"/><text x="${l - 9}" y="${y(u) + 5}" text-anchor="end">${u}</text>`;
+  ticks.forEach(u => { o += `<text x="${x(u)}" y="${H - b + 19}" text-anchor="middle">${show(u)}</text>`; });
+  o += `<text x="${(l + W - r) / 2}" y="${H - 7}" text-anchor="middle">${unit}</text>`;
+  CITY.forEach(q => { o += `<circle class="pt" r="3.4" cx="${x(q[key]).toFixed(1)}" cy="${y(q[mode]).toFixed(1)}"/>`; });
+  const x2 = Math.max(...CITY.map(q => q[key])), x1 = Math.min(...CITY.map(q => q[key]));
+  o += `<line class="fit" x1="${x(x1)}" y1="${y(my + k * (x1 - mx))}" x2="${x(x2)}" y2="${y(my + k * (x2 - mx))}"/>`;
+  $(id).innerHTML = o;
+}
+
+function setMode(next) {
+  mode = next;
+  document.documentElement.dataset.time = mode;
+  document.querySelector(`input[value=${mode}]`).checked = true;
+  const m = MODES[mode];
+  $('say').textContent = m.say; $('plotTitle').textContent = m.title; $('plotLead').textContent = m.lead;
+  $('cTrees').textContent = m.trees; $('cPeople').textContent = m.people; $('flip').textContent = m.flip;
+  $('pTrees').setAttribute('aria-label', 'Scatter plot of trees and temperature. ' + m.trees);
+  $('pPeople').setAttribute('aria-label', 'Scatter plot of people and temperature. ' + m.people);
+  charts();
+  paint();
+  if (!chosen) summary();
+}
+function charts() {
+  scatter('pTrees', 'trees', 'Trees, % of the square', FACTS.maxTrees, FACTS.treeTicks, u => u);
+  scatter('pPeople', 'people', 'People in the square', FACTS.maxPeople, FACTS.peopleTicks, u => u ? u / 1000 + ',000' : '0');
+}
+
+document.querySelectorAll('input[name=time]').forEach(i => i.addEventListener('change', () => setMode(i.value)));
+$('flip').addEventListener('click', () => setMode(mode === 'day' ? 'night' : 'day'));
+$('showSat').addEventListener('change', paint);
+$('showLand').addEventListener('change', paint);
+$('showTop').addEventListener('change', e => e.target.checked ? outlines.addTo(map) : map.removeLayer(outlines));
+$('cells').innerHTML = [2, 1, 0].flatMap(r => S.filter(q => q.res === r).map(() => `<i class="s${r}"></i>`)).join('');
+$('rows').innerHTML = AREAS.map(([name]) => {
+  const list = TOP.filter(q => area(q) === name);
+  return `<tr><th colspan="6" scope="rowgroup">${name}</th></tr>` + list.map(q => `<tr><td><button type="button" data-id="${q.id}">${place(q)}</button></td><td>${q.day.toFixed(1)} °C</td><td>${q.night.toFixed(1)} °C</td><td>${q.trees < 1 ? 'under 1' : Math.round(q.trees)}%</td><td>${people(q.people)}</td><td>${[...q.hot].filter(h => h === '1').length} of 5</td></tr>`).join('');
+}).join('');
+$('rows').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choose(byId.get(+b.dataset.id), true); });
+$('csv').addEventListener('click', () => {
+  const text = 'id,west,south,east,north,day_c,night_c,trees_percent,buildings_percent,people,city_square,hot_2022_to_2026,result\n' + DATA.map(r => r.map(x => x === null ? '' : x).join(',')).join('\n') + '\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'text/csv'})); a.download = 'lahore_heat_squares.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(charts, 120); });
+setMode('day');
+</script>
+</body>
+</html>

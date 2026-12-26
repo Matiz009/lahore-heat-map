@@ -1,0 +1,245 @@
+{
+  "images_used": [
+    {
+      "time_pakistan": "2022-05-03 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.95
+    },
+    {
+      "time_pakistan": "2022-05-11 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2022-05-19 10:36",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2022-05-27 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2022-06-04 10:36",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2022-06-12 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2022-06-28 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2023-05-06 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.98
+    },
+    {
+      "time_pakistan": "2023-05-14 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2023-05-22 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.96
+    },
+    {
+      "time_pakistan": "2023-06-23 10:35",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2024-05-08 10:36",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2024-05-16 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2024-05-24 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.99
+    },
+    {
+      "time_pakistan": "2024-06-01 10:35",
+      "satellite": "Landsat 8",
+      "clear": 0.89
+    },
+    {
+      "time_pakistan": "2024-06-09 10:35",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2024-06-17 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2024-06-25 10:35",
+      "satellite": "Landsat 9",
+      "clear": 0.99
+    },
+    {
+      "time_pakistan": "2025-05-03 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2025-05-11 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.99
+    },
+    {
+      "time_pakistan": "2025-05-27 10:36",
+      "satellite": "Landsat 9",
+      "clear": 0.98
+    },
+    {
+      "time_pakistan": "2025-06-04 10:36",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2025-06-12 10:36",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2026-05-06 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2026-05-14 10:36",
+      "satellite": "Landsat 9",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2026-05-22 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2026-06-07 10:35",
+      "satellite": "Landsat 8",
+      "clear": 1
+    },
+    {
+      "time_pakistan": "2026-06-15 10:35",
+      "satellite": "Landsat 9",
+      "clear": 0.97
+    },
+    {
+      "time_pakistan": "2026-06-23 10:35",
+      "satellite": "Landsat 8",
+      "clear": 0.97
+    }
+  ],
+  "images_found": 92,
+  "squares": 1221,
+  "city_squares": 466,
+  "city_mean_c": 45.68,
+  "city_coolest_c": 42.6,
+  "city_hottest_c": 49.03,
+  "hottest_quarter_starts_c": 46.34,
+  "middle_tree_share": 0.0392,
+  "temperature_by_ground_c": {
+    "Trees": 43.44,
+    "Shrubs": 45.92,
+    "Grass": 46.22,
+    "Cropland": 43.98,
+    "Buildings": 45.77,
+    "Bare ground": 46.41,
+    "Water": 40.98,
+    "Wetland": 39.25
+  },
+  "correlation_city_temperature_and_trees": -0.607,
+  "correlation_city_temperature_and_ndvi": -0.692,
+  "correlation_city_temperature_and_buildings": 0.263,
+  "people_in_box": 12491013,
+  "look_first_squares": 87,
+  "look_first_people": 2501302,
+  "look_first_top10": [
+    {
+      "lat": 31.5439,
+      "lon": 74.2816,
+      "lst_c": 46.8,
+      "trees": 0.007,
+      "people": 45753
+    },
+    {
+      "lat": 31.5349,
+      "lon": 74.2816,
+      "lst_c": 47.1,
+      "trees": 0.002,
+      "people": 43954
+    },
+    {
+      "lat": 31.6161,
+      "lon": 74.2816,
+      "lst_c": 46.9,
+      "trees": 0.009,
+      "people": 43437
+    },
+    {
+      "lat": 31.5981,
+      "lon": 74.3343,
+      "lst_c": 46.7,
+      "trees": 0.001,
+      "people": 42222
+    },
+    {
+      "lat": 31.5349,
+      "lon": 74.2711,
+      "lst_c": 46.9,
+      "trees": 0.003,
+      "people": 41080
+    },
+    {
+      "lat": 31.5439,
+      "lon": 74.2922,
+      "lst_c": 46.9,
+      "trees": 0.012,
+      "people": 40923
+    },
+    {
+      "lat": 31.589,
+      "lon": 74.3343,
+      "lst_c": 46.7,
+      "trees": 0,
+      "people": 40895
+    },
+    {
+      "lat": 31.5529,
+      "lon": 74.2922,
+      "lst_c": 46.5,
+      "trees": 0.003,
+      "people": 40794
+    },
+    {
+      "lat": 31.58,
+      "lon": 74.3764,
+      "lst_c": 46.9,
+      "trees": 0.018,
+      "people": 40409
+    },
+    {
+      "lat": 31.6071,
+      "lon": 74.3448,
+      "lst_c": 47.1,
+      "trees": 0.013,
+      "people": 40204
+    }
+  ]
+}

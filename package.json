@@ -1,0 +1,9 @@
+{
+  "name": "lahore-heat",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@google/earthengine": "^1.7.57"
+  },
+  "engines": { "node": ">=18" }
+}
